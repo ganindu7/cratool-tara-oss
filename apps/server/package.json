@@ -13,6 +13,6 @@
     "@tara/core": "*",
     "@tara/report": "*",
     "@tara/store": "*",
-    "hono": "^4.13.22"
+    "hono": "^4.13.23"
   }
 }
