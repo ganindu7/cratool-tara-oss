@@ -157,14 +157,14 @@ npm run check    # types, lint, tests, licences, and that generated documents ar
 npm run check:browser   # the screens, in a real browser; needs `npm run build` and Chrome
 ```
 
-| Where                    | What is tested                                                                                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/core/test`     | The model, every change operation and its refusals, deltas and undo, and the rule engine against the three examples, whose values are documented        |
-| `packages/store/test`    | The contract of a store, for each store; for the file store also a crash between two writes, a file edited by hand, and updates sent at the same moment |
-| `packages/report/test`   | That the report builds for every example, escapes what a person typed, and loads nothing from elsewhere                                                 |
-| `apps/server/test`       | The API as the screens use it, including conflicts, release, and requests from another site                                                             |
-| `apps/web/test`          | Where the records of a drawing stand: the graph, the views of one record and the diagram, on the three examples and on small TARAs made for the purpose |
-| `tools/browser-check.ts` | The screens, used in a real browser: typing, choosing, undoing, the graph and the views of a record, dragging on the diagram (`npm run check:browser`)  |
+| Where                    | What is tested                                                                                                                                                                                                                                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/core/test`     | The model, every change operation and its refusals, deltas and undo, and the rule engine against the three examples, whose values are documented                                                                                                                                                                                 |
+| `packages/store/test`    | The contract of a store, for each store; for the file store also a crash between two writes, a file edited by hand, and updates sent at the same moment                                                                                                                                                                          |
+| `packages/report/test`   | That the report builds for every example, escapes what a person typed, and loads nothing from elsewhere                                                                                                                                                                                                                          |
+| `apps/server/test`       | The API as the screens use it, including conflicts, release, and requests from another site                                                                                                                                                                                                                                      |
+| `apps/web/test`          | Where the records of a drawing stand: the graph, the views of one record and the diagram, on the three examples and on small TARAs made for the purpose                                                                                                                                                                          |
+| `tools/browser-check.ts` | The screens, used in a real browser: typing, choosing, undoing, the graph and the views of a record, the card of a chosen record, dragging on the diagram and placing by choice; and that nothing a person acts on is cut off or lies under something else, in its own window and in one of 760 by 320 (`npm run check:browser`) |
 
 The tests use Node's own test runner; there is no test framework to learn.
 

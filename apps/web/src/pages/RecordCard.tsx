@@ -124,7 +124,7 @@ export function RecordCard({ ctx, open, thing, graph, things, state, onClose, on
           {chip}
           <span className="map-kind">{kind}</span>
           <span className="map-card-buttons">
-            {waysAs("sign")}
+            {ways.length > 0 && <span className="view-signs">{waysAs("sign")}</span>}
             {forms.length > 0 && (
               <button
                 type="button"

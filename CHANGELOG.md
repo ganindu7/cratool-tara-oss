@@ -40,6 +40,22 @@ Two things have versions of their own, and a release says when either changes:
 - Fixed: the report named 13 of the 19 rows of the scope and of the hand-over evidence differently from the screens ("Reassessment triggers" for "When this is assessed again"). A row has one name now, the one on screen.
 - Fixed: in the report, with a scoring method that lists its impact categories or its factors in another order than the tool's, ratings stood under the wrong headings.
 - Fixed: a change whose undo was itself undone still read "undone since" in the History panel, and could not be undone again.
+- Fixed: the small card of a record chosen on a drawing cut off its Close button. It is as wide as its head needs, and puts its buttons on a second line before anything is cut off.
+- Fixed: a card on a drawing could be wider inside than itself, so that it had to be moved sideways to reach what stood at its right edge.
+- Fixed: Edit or Done, Minimise and Close went out of sight when a card was moved through. The head of a card stays where it is.
+- Fixed: under the view of one record in a narrow window, the small card and the card with fields did not take the width.
+- Fixed: when a note came to stand above the architecture diagram, such as the route of an attack path, the foot of the diagram lay below the window, and with it the buttons that zoom. A drawing follows what stands above it, and a window that is made lower.
+- Fixed: the report ended below the window after another way of drawing its lines was chosen, and after the sign-off was shown and left.
+- Fixed: a field that is a list of choices cut what was chosen where its room ended, inside a word. It shows the choice whole, on as many lines as it needs, in a browser that can do so.
+- Fixed: in a narrow window the card of a record chosen on the diagram or on the graph was not shown at all: it lay below the drawing, where the frame cut it off. It stands under the drawing, inside the frame.
+- Fixed: a tall card on a drawing lay over the buttons that zoom. It ends above them, however many they are.
+- Fixed: where the diagram was too narrow for the hint at its foot on one line, the hint lay over the buttons that zoom. It takes a second line before it reaches them.
+- Fixed: the choice of where an asset or a control goes lay over the corner of the list of what waits. With that list open it stands beside it, and with the list shut below its head.
+- Fixed: in a narrow window the card under the view of one record stood below the window's edge, and room was kept beside the drawing for a card that was not there. The drawing and the card share what the window leaves.
+- Fixed: the note of what was done on the diagram lay over the end of the hint, and in a narrow window over the card of a chosen record. It stands above the hint, and between the drawing and the card.
+- Fixed: a long list of what waits reached down into the note of what was done and the hint. With the list open they stand beside it.
+- Fixed: with the overview of the diagram shown, a hint of two lines lay over its foot, and a long list of what waits lay over the overview. The hint and the note stand beside the overview, and the list ends above it.
+- Fixed: the lists "Show" on the graph and at the head of the view of one record cut the text of a record where their room ended. In a list that keeps one line, the text beside an ID is cut after a whole word and marked, as it was in "Lay over" on the diagram.
 
 ## 0.1.0
 

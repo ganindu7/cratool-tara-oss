@@ -1,5 +1,7 @@
 // Making text from a TARA safe to place in a web page. Everything a person typed goes through here.
 
+import { cutText } from "@tara/core";
+
 /** Text as HTML text or as the value of an attribute. Control characters are dropped. */
 export function escapeHtml(text: string): string {
   // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are exactly what is being removed
@@ -29,9 +31,9 @@ export function shortAddress(address: string): string {
   const path = match[2] as string;
   const rest = match[3] as string;
   const parts = path.split("/").filter(Boolean);
-  const tail = rest.length <= 24 ? rest : `${rest.slice(0, 22)}…`;
+  const tail = cutText(rest, 24);
   const whole = `${host}${path}${tail}`;
-  if (whole.length <= 44 || parts.length <= 1) return whole.length <= 60 ? whole : `${whole.slice(0, 58)}…`;
+  if (whole.length <= 44 || parts.length <= 1) return cutText(whole, 60);
   return `${host}/…/${parts.at(-1)}${tail}`;
 }
 

@@ -17,6 +17,7 @@
 }
 .dg-add {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
   font-size: 13px;
@@ -544,6 +545,16 @@ button.dg-tray-head {
   box-shadow: var(--shadow-card);
   font-size: 14px;
 }
+/* with the list of what waits open at the left, the choice stands beside it and not over it; with the list
+   shut, below its head, however wide the head is and however narrow the drawing (the head ends 58px down) */
+.dg-canvas:has(.dg-tray:not(.dg-tray-shut)) .dg-placing {
+  left: 23.6rem;
+  width: min(34rem, calc(100% - 24.4rem));
+  transform: none;
+}
+.dg-canvas:has(.dg-tray.dg-tray-shut) .dg-placing {
+  top: 4.3rem;
+}
 .dg-placing-how {
   display: flex;
   gap: 0.5rem;
@@ -557,14 +568,47 @@ button.dg-tray-head {
   font-size: 13px;
   font-weight: 400;
 }
-/* what was just done on the diagram, with the way to take it back */
-.dg-done {
+/* The foot of the diagram at its left: the note of what was done above the hint, clear of the buttons that
+   zoom at the right. One above the other, because each may take a second line, and the note lay over the end
+   of the hint. */
+.dg-foot {
   position: absolute;
   z-index: 5;
-  left: 50%;
-  bottom: 0.8rem;
-  transform: translateX(-50%);
-  max-width: calc(100% - 12rem);
+  right: 5.5rem;
+  bottom: 0.7rem;
+  left: 0.8rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+/* With the overview of the diagram shown at its lower left (200 by 150, its own set size), the foot stands
+   beside it and the list of what waits ends above it: the overview keeps room beneath it for a hint of one
+   line, and the hint may take two and the note stands above the hint. */
+.dg-canvas:has(.react-flow__minimap) .dg-foot {
+  left: calc(200px + 2.6rem);
+}
+.dg-canvas:has(.react-flow__minimap) .dg-tray {
+  max-height: calc(100% - 3.7rem - 152px);
+}
+/* with the list of what waits open at the left, the foot stands beside it: however long the list and however
+   high the foot, neither reaches the other. Written after the rule for the overview, so that this one holds
+   where both are there. */
+.dg-canvas:has(.dg-tray:not(.dg-tray-shut)) .dg-foot {
+  left: 23.6rem;
+}
+.dg-foot > * {
+  pointer-events: auto;
+}
+.dg-foot > .map-hint {
+  position: static;
+  max-width: 100%;
+  pointer-events: none;
+}
+/* what was just done on the diagram, with the way to take it back */
+.dg-done {
+  justify-self: center;
+  max-width: 100%;
   display: flex;
   gap: 0.5rem;
   align-items: baseline;
@@ -586,4 +630,21 @@ button.dg-tray-head {
   margin-left: 0.3rem;
   font-weight: 400;
   text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ narrower windows
+   Where a card stands under the drawing inside the frame (drawings.css): what was just done is said between the
+   drawing and the card, not over the card, and the list of what waits ends where the drawing does, with a card
+   or without one: the foot stands under the drawing as well. Written here, after the rules they change, and
+   with the overview named too, so that they are the ones that hold. */
+@media (max-width: 62rem) {
+  .dg-foot {
+    position: static;
+    order: 1;
+    padding: 0.4rem 0.8rem;
+  }
+  .dg-canvas .dg-tray,
+  .dg-canvas:has(.react-flow__minimap) .dg-tray {
+    max-height: calc(55% - 4.5rem);
+  }
 }

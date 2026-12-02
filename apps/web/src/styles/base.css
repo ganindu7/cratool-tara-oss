@@ -259,6 +259,15 @@ textarea::placeholder {
   display: grid;
   gap: 0.25rem;
 }
+/* A field that is a list of choices shows what is chosen whole, on as many lines as it needs, where the
+   browser can do so; where it cannot, the choice stands on one line as it did. A list in a row of tools keeps
+   one line: what it lists is cut after a whole word before it gets there (choiceOf in ui/marks.tsx). */
+.field select {
+  height: auto;
+  white-space: normal;
+  text-wrap: wrap;
+  field-sizing: content;
+}
 .field-label {
   font-size: 14px;
   font-weight: 700;

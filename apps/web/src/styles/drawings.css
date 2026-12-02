@@ -96,11 +96,14 @@
 .map-empty-note {
   padding: 2rem;
 }
+/* the hint at the foot of a drawing keeps clear of the buttons that zoom at its right: it takes a second line
+   before it reaches them */
 .map-hint {
   position: absolute;
   z-index: 4;
   bottom: 0.7rem;
   left: 0.8rem;
+  max-width: calc(100% - 5.5rem);
   margin: 0;
   padding: 0.2rem 0.5rem;
   background: color-mix(in srgb, var(--paper) 90%, transparent);
@@ -298,17 +301,23 @@
   font-size: 9px;
 }
 
-/* ------------------------------------------------------------------ the card of what is chosen on a drawing */
+/* ------------------------------------------------------------------ the card of what is chosen on a drawing
+   The card ends above the buttons that zoom, which stand at the foot of the drawing at its right. How high
+   they reach is measured (--foot, ui/useHeightToBottom.ts), since there are three on the diagram and up to
+   five on the graph; the measure beside it stands until that is known.
+   One column that is as wide as the card and no wider: nothing in a card can make the rest of it wider than
+   the card, which would cut its buttons and fields off at the side. */
 .map-inspector {
   position: absolute;
   z-index: 5;
   top: 0.8rem;
   right: 0.8rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
   width: 19rem;
   max-width: calc(100% - 1.6rem);
-  max-height: calc(100% - 4.5rem);
+  max-height: calc(100% - 1.3rem - var(--foot, 3.2rem));
   padding: 0.85rem 1rem 1rem;
   overflow-y: auto;
   border: 1px solid var(--ink);
@@ -335,10 +344,14 @@
   font-size: 13px;
   font-weight: 400;
 }
+/* The small card covers as little of the drawing as its head needs: 24rem wide where that holds the head,
+   wider only by what the head needs, and 27.5rem at most. Nothing of the head is cut off and nothing is moved
+   through sideways: where the head needs more than the card may take, its buttons go onto a second line. */
 .map-inspector.small {
   gap: 0.3rem;
-  width: 24rem;
-  max-width: calc(100% - 5rem);
+  width: max-content;
+  min-width: min(24rem, calc(100% - 5rem));
+  max-width: min(27.5rem, calc(100% - 5rem));
   padding: 0.5rem 0.8rem 0.6rem;
 }
 .map-inspector section {
@@ -364,38 +377,75 @@
 }
 .map-small-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.3rem 0.6rem;
+}
+.map-small-head > * {
+  flex: none;
 }
 .map-small-head > b,
 .map-small-head > .map-kind {
   white-space: nowrap;
 }
 .map-small-head .map-card-buttons {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 0.3rem;
+  min-width: 0;
   margin-left: auto;
 }
+/* the line of text takes the width the head gave the card and never makes it wider */
 .map-small-text {
   margin: 0;
   line-height: 1.4;
+  contain: inline-size;
 }
+/* The buttons of a card stand in its top right corner in each of its forms and are never pushed out of it:
+   what names the kind beside them gives way, on as many lines as it needs. */
 .map-card-buttons {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.65rem;
 }
+.map-inspector .detail-head {
+  gap: 0.6rem;
+}
+.map-inspector .detail-head .map-kind {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* The head of a card stays in sight while the card is moved through: Edit or Done, Minimise and Close are
+   reached without going back to its top. It takes the card's own padding, so that at rest nothing looks
+   different and what is moved through passes under it. */
+.map-inspector > .detail-head {
+  position: sticky;
+  z-index: 1;
+  top: -0.85rem;
+  margin: -0.85rem -1rem -0.3rem;
+  padding: 0.85rem 1rem 0.3rem;
+  background: var(--paper);
+}
+/* where the links do not fit beside the sentence they go below it, at the right */
 .map-edit-foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.3rem 1rem;
   padding-top: 0.6rem;
   border-top: 1px solid var(--line);
   font-size: 13px;
 }
 .map-foot-links {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.3rem 1rem;
+  margin-left: auto;
 }
 /* Edit, and Done while editing: one small button, in the same corner of the card in each of its forms */
 .card-edit {
@@ -494,9 +544,6 @@
 .rv-head h2 {
   font-size: 17px;
 }
-.rv-head .map-show select {
-  max-width: 22rem;
-}
 .rv-buttons {
   display: flex;
   gap: 0.6rem;
@@ -505,20 +552,25 @@
 .rv-what {
   max-width: 70rem;
 }
+/* The frame of a view reaches the bottom of the window (ui/useHeightToBottom.ts). In a low window it keeps
+   this height, and the page is moved through instead. The canvas fills the frame; in a narrow window the card
+   of a record stands under the canvas, and the two share the frame. */
 .rv-frame {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  height: calc(100vh - 16rem);
+  min-height: 27rem;
 }
 /* nothing stands in the corner of a view's canvas, so the card of a record may be as tall as the canvas */
 .rv-frame > .map-inspector {
   max-height: calc(100% - 1.6rem);
 }
-/* The canvas reaches the bottom of the window (ui/useHeightToBottom.ts). In a low window it keeps this height,
-   and the page is moved through instead. */
 .rv-canvas {
   display: flex;
-  height: calc(100vh - 16rem);
-  min-height: 27rem;
+  flex: 1 1 0;
+  min-height: 0;
   overflow: auto;
   border: 1px solid var(--ink);
   background: var(--paper);
@@ -1005,13 +1057,48 @@
   .map-count {
     margin-left: 0;
   }
+  /* A card stands under its drawing, inside the frame, and the drawing takes what the card leaves. Left the
+     whole height of the frame, the drawing puts the card where the frame ends, and the frame cuts it off whole. */
+  .map-canvas {
+    display: flex;
+    flex-direction: column;
+  }
+  .map-canvas > .react-flow {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  /* the card comes last in the frame; what stands between it and the drawing is said with the diagram's own rules */
+  .map-canvas > .map-inspector {
+    order: 2;
+  }
   .map-inspector {
     position: static;
+    flex: none;
     width: auto;
     max-width: none;
     max-height: 45%;
     border-width: 0;
     border-top: 1px solid var(--ink);
     box-shadow: none;
+  }
+  /* The view of one record: the drawing takes what the card under it leaves, and no room is kept beside the
+     drawing for a card (pages/RecordView.tsx reads --card-under). The drawing alone filled the window, so that
+     the card stood below the window's edge. */
+  .rv-frame {
+    --card-under: 1;
+  }
+  .rv-frame > .rv-canvas {
+    min-height: 8rem;
+  }
+  .rv-frame > .map-inspector {
+    max-height: 45%;
+  }
+  /* a card lies beside nothing here: it takes the width in each of its forms */
+  .map-inspector.small,
+  .map-inspector.editing,
+  .map-inspector.editing.slim {
+    width: auto;
+    min-width: 0;
+    max-width: none;
   }
 }

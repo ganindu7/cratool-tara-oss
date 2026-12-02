@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { CUT, createTara, cutText, type Method, parseTara, SCOPE_NAMES, type Tara } from "@tara/core";
-import { escapeHtml } from "../src/escape.ts";
+import { escapeHtml, shortAddress } from "../src/escape.ts";
 import { type Block, buildReport, type Report, renderHtml, reportFileName, SECTION_ORDER } from "../src/index.ts";
 
 const fromRoot = (path: string) => new URL(`../../../${path}`, import.meta.url);
@@ -295,6 +295,13 @@ test("no box of a figure hides text: a cut text ends after a whole word, with a 
   // nothing in a figure is clipped by its box
   assert.doesNotMatch(html, /overflow:hidden/);
   assert.doesNotMatch(html, /text-overflow:ellipsis/);
+});
+
+test("a web address that is shown short is cut by the one cut, with its mark; one that fits is shown whole", () => {
+  const long = `example.org/${"a".repeat(80)}`;
+  assert.equal(shortAddress(`https://${long}`), cutText(long, 60));
+  assert.ok(shortAddress(`https://${long}`).endsWith(CUT));
+  assert.equal(shortAddress("https://www.example.org/manual.pdf?page=4"), "example.org/manual.pdf?page=4");
 });
 
 test("what the mark of a cut text means is said under a figure, once in a section", () => {

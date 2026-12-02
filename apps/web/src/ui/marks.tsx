@@ -4,6 +4,7 @@
 import {
   CONTROL_STATE_LABELS,
   type ControlState,
+  cutText,
   findRecord,
   mentionFinder,
   type RecordKind,
@@ -90,6 +91,16 @@ export function describe(tara: Tara, id: string): string {
   const text = record.name ?? record.description ?? record.statement ?? record.title;
   return typeof text === "string" && text.trim() !== "" ? text : "Nothing entered yet";
 }
+
+/** How much of a record's text stands beside its ID in a list of choices that keeps one line: what such a list has room for. */
+const BESIDE_ID = 38;
+
+/**
+ * A record as a choice in a list that keeps one line: its ID, and its text whole where the list has room for
+ * it, otherwise cut after a whole word and marked. A list that is left to cut it does so where its room ends,
+ * inside a word.
+ */
+export const choiceOf = (id: string, text: string | null | undefined): string => `${id} ${cutText(text ?? "", BESIDE_ID)}`;
 
 /** The address of a record inside its TARA. */
 export function hrefOf(tara: Tara, id: string): string | null {

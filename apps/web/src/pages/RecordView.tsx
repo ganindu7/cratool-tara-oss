@@ -9,11 +9,11 @@
 // What a view holds and where everything stands is worked out in views/; here it is drawn. A record is chosen
 // as on the graph: the first click lights up what belongs to it and shows its card, a double click opens it.
 
-import { bandName, cutText, levelName, type Scores, type Tara } from "@tara/core";
-import { Fragment, type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { bandName, levelName, type Scores, type Tara } from "@tara/core";
+import { Fragment, type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Ctx } from "../steps.tsx";
 import { leaveTo, turnTo } from "../ui/address.ts";
-import { hrefOf, StateChip, ValueChip } from "../ui/marks.tsx";
+import { choiceOf, hrefOf, StateChip, ValueChip } from "../ui/marks.tsx";
 import { linesOf, onOneLine, widthOf } from "../ui/measure.ts";
 import { CompositionBlock, compositionHeight, RatingStrip, STRIP_HEIGHT } from "../ui/Ratings.tsx";
 import { useHeightToBottom } from "../ui/useHeightToBottom.ts";
@@ -41,7 +41,7 @@ import { tipOf } from "./GraphCanvas.tsx";
 import { type CardState, cardRoom, RecordCard } from "./RecordCard.tsx";
 import { HOW_TO_CHOOSE, howToRead, LineLegend, whatItIs } from "./recordViewWords.tsx";
 
-/** The room kept beneath the canvas for the legend of the view. */
+/** The room kept beneath the frame for the legend of the view. */
 const LEGEND_ROOM = 50;
 /** The room around a drawing in its canvas, also where the drawing is larger than the canvas and is moved through. */
 const MARGIN = 32;
@@ -196,7 +196,16 @@ export function RecordView({ ctx, open, graph, things, view, over, legend, cards
   const frameBox = useRef<HTMLDivElement>(null);
   const canvasBox = useRef<HTMLDivElement>(null);
   const canvas = useSize(canvasBox);
-  useHeightToBottom(canvasBox, LEGEND_ROOM);
+  useHeightToBottom(frameBox, LEGEND_ROOM);
+  // In a narrow window the card stands under the drawing and not beside it. The style sheet decides where, and
+  // says so on the frame (--card-under); it is asked again whenever the canvas changes its width, as it does
+  // with the window.
+  const [cardUnder, setCardUnder] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: asked again whenever the canvas changes its width
+  useLayoutEffect(() => {
+    const frame = frameBox.current;
+    setCardUnder(frame !== null && getComputedStyle(frame).getPropertyValue("--card-under").trim() === "1");
+  }, [canvas?.width]);
   const leave = () => leaveTo(hrefOf(tara, centre) ?? `#/tara/${tara.id}/graph`);
 
   // Escape closes the card of the chosen record, and with none open leaves the view; not while something is typed.
@@ -217,8 +226,8 @@ export function RecordView({ ctx, open, graph, things, view, over, legend, cards
   }, [thing, centre, tara.id]);
 
   // The whole card has room of its own at the right, and the drawing is fitted beside it, so that the card
-  // covers nothing. The small card lies over the drawing.
-  const room = thing && !cards.small ? cardRoom(cards).width + 24 : 0;
+  // covers nothing. The small card lies over the drawing, and a card that stands under the drawing needs none.
+  const room = thing && !cards.small && !cardUnder ? cardRoom(cards).width + 24 : 0;
   const frame = drawing?.box ?? { left: 0, top: 0, width: 1, height: 1 };
   const smallest = detailed || room > 0 ? SMALLEST_READABLE : SMALLEST;
   const fitted = canvas
@@ -393,7 +402,7 @@ export function RecordView({ ctx, open, graph, things, view, over, legend, cards
             <select value={centre} onChange={(event) => show({ kind, centre: event.target.value, chosen: null })}>
               {others.map((other) => (
                 <option key={other.id} value={other.id}>
-                  {other.id} {cutText(other.text, 80)}
+                  {choiceOf(other.id, other.text)}
                 </option>
               ))}
             </select>

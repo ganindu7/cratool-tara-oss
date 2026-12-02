@@ -279,6 +279,10 @@ export function Diagram({ ctx, open, itemId, emphasis = "architecture", selected
     (shown.rowsKind === "controls" ? "controls placed on the architecture" : "assets placed");
   const loose = openFlows(flows);
   const showTray = (shown.rowsKind === "controls" || look.assetsInside) && waiting.length > 0 && boxes.length > 0;
+  /** A record is chosen and its card is shown on the canvas. */
+  const carded = selected !== null && card !== undefined;
+  /** Something was done on the diagram and can be taken back; not said while something is being placed. */
+  const noted = !placing && moves.done.length > 0;
 
   return (
     <Acts value={acts}>
@@ -321,7 +325,6 @@ export function Diagram({ ctx, open, itemId, emphasis = "architecture", selected
               onCancel={byChoice.end}
             />
           )}
-          {!frozen && !placing && <Done notes={moves.done} onUndo={moves.undo} onHide={moves.hide} />}
           {byChoice.offered && !placing && !frozen && (
             <Offer
               row={byChoice.offered}
@@ -404,9 +407,15 @@ export function Diagram({ ctx, open, itemId, emphasis = "architecture", selected
               canPlace={!frozen}
             />
           )}
-          {selected !== null && card
-            ? card(selected)
-            : !frozen && <p className="map-hint">{routing ? HINTS.routing : placing ? HINTS.placing : HINTS.drawing}</p>}
+          {carded && card(selected)}
+          {/* The foot of the diagram at its left: what was just done, with the way back, above the hint. One above
+              the other, so that neither lies over the other. The hint gives way to a card, which says more. */}
+          {!frozen && (noted || !carded) && (
+            <div className="dg-foot">
+              {noted && <Done notes={moves.done} onUndo={moves.undo} onHide={moves.hide} />}
+              {!carded && <p className="map-hint">{routing ? HINTS.routing : placing ? HINTS.placing : HINTS.drawing}</p>}
+            </div>
+          )}
         </div>
       </div>
     </Acts>

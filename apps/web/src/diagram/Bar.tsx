@@ -1,8 +1,9 @@
 // The bar above the canvas of the architecture diagram: what can be added, how the drawing is looked at, what
 // is laid over it, and how much of the TARA is placed on it.
 
-import { type AttackPath, cutText, type Element } from "@tara/core";
+import type { AttackPath, Element } from "@tara/core";
 import { elementKindName } from "../steps.tsx";
+import { choiceOf } from "../ui/marks.tsx";
 import type { Inside } from "./held.ts";
 import { OVERLAYS, type Overlay } from "./layers.ts";
 import type { Look } from "./look.ts";
@@ -13,8 +14,6 @@ import type { Tidy } from "./places.ts";
 const ADDED: Element["kind"][] = ["component", "external_interactor", "data_store", "trust_boundary"];
 /** From this many elements on, one can be looked for by name. */
 const MANY = 8;
-/** How much of an attack path's description the list of routes has room for, beside its ID. */
-const ROUTE_NAME = 38;
 
 interface Props {
   /** The boxes of the drawing, for finding one. */
@@ -118,7 +117,7 @@ export function Bar({ boxes, paths, layer, rowsKind, onLayer, look, onLook, chos
             <optgroup label="Route of an attack path">
               {paths.map((path) => (
                 <option key={path.id} value={path.id}>
-                  {path.id} {cutText(path.description ?? "", ROUTE_NAME)}
+                  {choiceOf(path.id, path.description)}
                 </option>
               ))}
             </optgroup>

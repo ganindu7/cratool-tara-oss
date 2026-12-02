@@ -5,10 +5,9 @@
 //
 // The graph is worked out from the links in the records each time; it stores nothing.
 
-import { cutText } from "@tara/core";
 import { useMemo, useRef, useState } from "react";
 import type { Ctx, StepDef } from "../steps.tsx";
-import { hrefOf } from "../ui/marks.tsx";
+import { choiceOf, hrefOf } from "../ui/marks.tsx";
 import { StepHead } from "../ui/StepHead.tsx";
 import { viewHref } from "../ui/ViewLink.tsx";
 import type { OpenTara } from "../useTara.ts";
@@ -116,7 +115,7 @@ export function Graph({ step, ctx, open, focus, setFocus, view: viewKey }: Props
   };
   const option = (id: string, value = id) => (
     <option key={value} value={value}>
-      {id} {cutText(things.get(id)?.text ?? "", 60)}
+      {choiceOf(id, things.get(id)?.text)}
     </option>
   );
   const kindsShown = GRAPH_KINDS.length - hidden.size;
