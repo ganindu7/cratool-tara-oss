@@ -9,10 +9,10 @@
     ".": "./src/app.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
+    "@hono/node-server": "^2.1.13",
     "@tara/core": "*",
     "@tara/report": "*",
     "@tara/store": "*",
-    "hono": "^4.13.22"
+    "hono": "^5.0.3"
   }
 }
